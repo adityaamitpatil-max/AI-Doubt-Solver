@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Doubt Solver — Your Personal AI Tutor</title>
+  <meta name="description" content="An interactive, clean, and modern AI tutor that solves student doubts, simplifies concepts, and generates custom quizzes.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP STICKY NAVBAR -->
+  <header>
+    <div class="navbar">
+      <div class="logo-container" id="logo-btn">
+        <div class="logo-icon">🎓</div>
+        <span class="logo-text">AI Doubt Solver</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" id="theme-toggle" title="Toggle Dark/Light Mode">
+          <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg id="theme-icon-light" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+        <button class="btn-icon" id="history-toggle" title="Saved Doubts">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+        <button class="btn-icon" id="settings-toggle" title="API Configuration">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP PORT -->
+  <main>
+    
+    <!-- 1. HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="home-container">
+        <div class="hero-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-2.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 2.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z" />
+          </svg>
+          Next-Gen AI Study Buddy
+        </div>
+        <h1>Ask Anything.<br><span>Learn Everything.</span></h1>
+        <p class="hero-subtitle">Solve tough homework doubts instantly, get simplified real-life explanations, and test your knowledge with interactive quizzes.</p>
+
+        <!-- Search Bar -->
+        <div class="prompt-container">
+          <div class="prompt-input-row">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="doubt-input" class="prompt-input" placeholder="Type your doubt here (e.g., What is quadratic equation?)" autocomplete="off">
+          </div>
+          <div class="prompt-actions">
+            <button class="btn btn-secondary" id="action-quiz-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+              Generate Quiz
+            </button>
+            <button class="btn btn-primary" id="action-explain-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 .364l-.707 .707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              Explain
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div class="suggestions-container">
+          <span class="suggestions-title">💡 Popular topics to search</span>
+          <div class="suggestion-chips">
+            <button class="chip" data-topic="What is quadratic equation?">Quadratic Equation</button>
+            <button class="chip" data-topic="Explain photosynthesis in detail">Photosynthesis</button>
+            <button class="chip" data-topic="What are Newton's laws of motion?">Newton's Laws</button>
+            <button class="chip" data-topic="Explain the water cycle steps">Water Cycle</button>
+            <button class="chip" data-topic="What is the Pythagorean theorem?">Pythagorean Theorem</button>
+          </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-icon">⚡</span>
+            <div class="stat-info">
+              <span class="stat-value">Instant</span>
+              <span class="stat-label">Offline Matches</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📚</span>
+            <div class="stat-info">
+              <span class="stat-value">6 Topics</span>
+              <span class="stat-label">Pre-loaded Mocks</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">👶</span>
+            <div class="stat-info">
+              <span class="stat-value">ELI10</span>
+              <span class="stat-label">Adaptive Mode</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🎯</span>
+            <div class="stat-info">
+              <span class="stat-value">5-MCQ</span>
+              <span class="stat-label">Gamified Quizzes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ANSWER SCREEN -->
+    <section id="screen-answer" class="screen">
+      <div class="answer-header">
+        <div class="answer-title-group">
+          <button class="btn-icon" id="back-to-home-btn" title="Go Back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <div>
+            <h2 id="answer-concept-title" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800;">Concept Explanation</h2>
+            <span id="answer-subject-badge" class="subject-badge">Subject</span>
+          </div>
+        </div>
+        <div class="toggle-container">
+          <span class="toggle-label">👶 Explain like I'm 10</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="eli10-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Explanation Content Cards Grid -->
+      <div class="answer-grid">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          
+          <!-- Concept Explanation -->
+          <div class="card">
+            <h3 class="card-title">
+              📌 Concept Explanation
+            </h3>
+            <p class="card-text" id="explanation-text">Explanation goes here.</p>
+          </div>
+
+          <!-- Real-life Example -->
+          <div class="card">
+            <h3 class="card-title">
+              🌍 Real-life Example
+            </h3>
+            <p class="card-text" id="example-text">Example goes here.</p>
+          </div>
+
+          <!-- Practice Question -->
+          <div class="card" id="practice-card">
+            <h3 class="card-title">
+              ✏️ Practice Question
+            </h3>
+            <p class="card-text" id="practice-question-text">Question text goes here?</p>
+            <div class="options-grid" id="practice-options">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="explanation-box" id="practice-explanation" style="display: none;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          
+          <!-- Key Points -->
+          <div class="card" style="height: 100%;">
+            <h3 class="card-title">
+              🧠 Key Points
+            </h3>
+            <ul class="points-list" id="key-points-list">
+              <!-- Rendered dynamically -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+        <button class="btn btn-secondary" id="back-home-bottom-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Home
+        </button>
+        <button class="btn btn-primary" id="generate-quiz-from-answer-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          Test with Quiz
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <div class="answer-header">
+        <div class="answer-title-group">
+          <button class="btn-icon" id="quiz-back-btn" title="Go Back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <div>
+            <h2 id="quiz-title" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800;">Quiz Mode</h2>
+            <span id="quiz-subject-badge" class="subject-badge">Topic Check</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Progress Tracker -->
+      <div class="quiz-progress-container">
+        <div class="progress-text" id="quiz-progress-text">Question 1 of 5</div>
+        <div class="progress-track">
+          <div class="progress-bar" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- MCQ Deck -->
+      <div class="quiz-cards-container" id="quiz-deck">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Learning Feedback Card (End of Quiz) -->
+      <div class="card feedback-card" id="quiz-feedback-card" style="display: none;">
+        <div class="feedback-score-circle">
+          <span class="score-num" id="feedback-score-num">0</span>
+          <span class="score-total">out of 5</span>
+        </div>
+        <h3 class="feedback-status" id="feedback-status-title">Good understanding!</h3>
+        <p class="feedback-description" id="feedback-description-text">You have shown excellent knowledge of this topic. Keep it up!</p>
+        
+        <div class="feedback-actions">
+          <button class="btn btn-secondary" id="feedback-home-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Ask Another Doubt
+          </button>
+          <button class="btn btn-primary" id="feedback-retry-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3 3 3m0 0l-3 3-3-3" />
+            </svg>
+            Retry Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SAVED HISTORY DRAWER -->
+  <div class="drawer-overlay" id="history-overlay"></div>
+  <div class="drawer" id="history-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">📜 Saved Doubts</h3>
+      <button class="btn-icon" id="drawer-close" style="width: 32px; height: 32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-content" id="history-items-container">
+      <!-- Loaded from localStorage -->
+      <div class="drawer-empty-state">No doubts searched yet. Start asking questions above!</div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-secondary" id="clear-history-btn" style="width: 100%; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        Clear History
+      </button>
+    </div>
+  </div>
+
+  <!-- API SETTINGS MODAL -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ API Settings</h3>
+        <button class="btn-icon" id="settings-close" style="width: 32px; height: 32px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>By default, the AI Doubt Solver uses offline interactive mocks for popular subjects to save API credits. To unlock unlimited doubts on any topic, enter your <strong>Gemini API Key</strong> below.</p>
+        <label for="api-key-input" style="font-weight: 700; font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">Gemini API Key</label>
+        <input type="password" id="api-key-input" class="input-field" placeholder="AIzaSy...">
+        <p style="font-size: 0.8rem; margin-top: -1rem; margin-bottom: 1.5rem;">Don't have a key? You can get a free developer key from the <a href="https://aistudio.google.com/" target="_blank" style="color: var(--primary); font-weight: 600;">Google AI Studio</a>.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="settings-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="settings-save-btn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THINKING LOADER OVERLAY -->
+  <div class="loader-overlay" id="loader-overlay">
+    <div class="tutor-mascot">
+      <div class="mascot-brain">🤖</div>
+      <div class="orbit-ring">
+        <div class="orbit-node"></div>
+      </div>
+    </div>
+    <h3 class="loader-text" id="loader-message-title">Thinking...</h3>
+    <p class="loader-subtitle" id="loader-message-subtitle">Your personal tutor is looking up definitions...</p>
+  </div>
+
+  <!-- JS SCRIPTS -->
+  <script src="mock-data.js"></script>
+  <script src="gemini-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
